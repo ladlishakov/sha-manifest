@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sha-manifest"
+version = "0.1.0"
+description = "Build and verify SHA-256 manifests for directory transfers."
+authors = [{ name = "Theo Fontaine" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+manifest-tool = "manifest_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
