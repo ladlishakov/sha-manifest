@@ -62,6 +62,12 @@ class ManifestTestCase(unittest.TestCase):
         with self.assertRaises(ManifestError):
             parse_manifest(line)
 
+    def test_parse_rejects_duplicate_path(self) -> None:
+        digest = "0" * 64
+        line = f"{digest}  a.txt\n{digest}  a.txt\n"
+        with self.assertRaises(ManifestError):
+            parse_manifest(line)
+
     def test_exclude_glob_is_applied(self) -> None:
         entries = build_entries(self.root, excludes=("nested/*",))
         self.assertEqual([entry.path for entry in entries], ["a.txt"])
